@@ -1,175 +1,368 @@
-# Event Ticket Booking System
+# 🎟️ Event Ticket Booking System
 
-A production-ready full stack event ticket booking platform built with **Spring Boot** (Java 17) and **React.js**.
+A secure, full-stack **Event Ticket Booking System** built using **Spring Boot**, **React.js**, and **MySQL**. The application enables users to browse events, book tickets, manage bookings, and allows administrators to manage events and monitor ticket sales through a secure, role-based dashboard.
 
-## Features
+---
 
-- JWT-based authentication with role-based access (USER / ADMIN)
-- Public event browsing without login
-- Ticket booking with real-time seat management
-- Booking cancellation with seat restoration
-- Admin panel for event CRUD, seat management, and sales analytics
-- Responsive Bootstrap 5 UI with toast notifications
+# 🚀 Features
 
-## Tech Stack
+## 👤 User Features
 
-| Layer    | Technologies |
-|----------|-------------|
-| Backend  | Java 17, Spring Boot 3.2, Spring Security, JWT, Hibernate/JPA, MySQL, Maven, Lombok |
+- User Registration
+- Secure Login using JWT Authentication
+- Secure Logout (JWT Token Blacklisting)
+- View User Profile
+- Browse Available Events
+- View Event Details
+- Book Event Tickets
+- Cancel Bookings
+- View Booking History
+
+## 👨‍💼 Admin Features
+
+- Admin Login
+- Create Events
+- Update Events
+- Delete Events
+- Increase Available Seats
+- View All Bookings
+- View Ticket Sales
+- View Estimated Revenue Per Event
+
+---
+
+# 🔐 Security Features
+
+- JWT Authentication
+- JWT Token Blacklisting on Logout
+- Stateless Session Management
+- BCrypt Password Encryption
+- Spring Security
+- Role-Based Authorization (USER / ADMIN)
+- Global Exception Handling
+- Request Validation
+- Protected REST APIs
+- CORS Configuration
+
+---
+
+# 🛠️ Tech Stack
+
+| Layer | Technologies |
+|--------|--------------|
+| Backend | Java 17, Spring Boot 3, Spring Security, Spring Data JPA, Hibernate, JWT, Lombok |
 | Frontend | React 18, React Router DOM, Axios, Bootstrap 5, Context API, React Toastify |
 | Database | MySQL 8 |
+| Build Tool | Maven |
+| API Testing | Postman |
 
-## Project Structure
+---
+
+# 🏗️ System Architecture
+
+```
+React Frontend
+       │
+       ▼
+Spring Boot REST APIs
+       │
+Spring Security + JWT
+       │
+Hibernate / JPA
+       │
+MySQL Database
+```
+
+---
+
+# 📂 Project Structure
 
 ```
 event-ticket-booking-system/
+│
 ├── backend/
 │   ├── pom.xml
 │   └── src/main/java/com/eventbooking/
-│       ├── EventTicketBookingApplication.java
-│       ├── controller/       # REST controllers
-│       ├── service/          # Business logic
-│       ├── repository/       # JPA repositories
-│       ├── entity/           # JPA entities
-│       ├── dto/              # Data transfer objects
-│       ├── security/         # JWT filter, util, config
-│       ├── exception/        # Custom exceptions & handler
-│       └── config/           # Security, CORS, mapper, data init
+│       ├── controller/
+│       ├── service/
+│       ├── repository/
+│       ├── entity/
+│       ├── dto/
+│       ├── security/
+│       ├── config/
+│       └── exception/
+│
 ├── frontend/
 │   ├── package.json
-│   ├── public/
 │   └── src/
-│       ├── api/              # Axios instance
-│       ├── context/          # AuthContext
-│       ├── components/       # Navbar, Spinner, Dialog
-│       ├── pages/              # Public & user pages
-│       ├── pages/admin/        # Admin pages
-│       └── routes/             # Protected & admin routes
+│       ├── api/
+│       ├── components/
+│       ├── context/
+│       ├── pages/
+│       ├── pages/admin/
+│       └── routes/
+│
 ├── database/
 │   └── schema.sql
+│
+├── docs/
+│
 ├── postman/
-│   └── Event-Ticket-Booking.postman_collection.json
+│
 └── README.md
 ```
 
-## Prerequisites
+---
+
+# ⚙️ Prerequisites
 
 - Java 17+
 - Maven 3.8+
 - Node.js 18+
 - MySQL 8+
 
-## Database Setup
+---
 
-1. Start MySQL server
-2. Run the schema script (optional — Hibernate auto-creates tables):
+# 💾 Database Setup
 
-```bash
-mysql -u root -p < database/schema.sql
+Create the database.
+
+```sql
+CREATE DATABASE event_management;
 ```
 
-3. Update database credentials in `backend/src/main/resources/application.properties`:
+Update the configuration in:
+
+```
+backend/src/main/resources/application.properties
+```
+
+Example configuration:
 
 ```properties
-spring.datasource.username=root
+spring.datasource.url=jdbc:mysql://localhost:3306/event_management
+spring.datasource.username=your_username
 spring.datasource.password=your_password
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+
+jwt.secret=your-secure-jwt-secret
+jwt.expiration=86400000
 ```
 
-## Backend Setup & Run
+> **Note:** Never commit your actual database password or JWT secret to GitHub. Use environment variables or a local configuration file.
+
+---
+
+# ▶️ Backend Setup
 
 ```bash
 cd backend
+
 mvn clean install
+
 mvn spring-boot:run
 ```
 
-Backend runs at **http://localhost:8080**
+Backend runs at:
 
-### Default Admin Account
+```
+http://localhost:8080
+```
 
-Created automatically on first startup:
+---
 
-| Email | Password |
-|-------|----------|
-| admin@eventbooking.com | admin123 |
-
-## Frontend Setup & Run
+# ▶️ Frontend Setup
 
 ```bash
 cd frontend
+
 npm install
+
 npm start
 ```
 
-Frontend runs at **http://localhost:3000**
-
-## API Documentation
-
-Base URL: `http://localhost:8080/api`
-
-### Public Endpoints
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/users/register` | Register new user |
-| POST | `/auth/login` | Login and get JWT token |
-| GET | `/events` | List all events |
-| GET | `/events/{id}` | Get event details |
-
-### User Endpoints (JWT Required)
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/users/profile` | View logged-in user profile |
-| POST | `/bookings` | Book tickets for an event |
-| GET | `/bookings/my` | View own bookings |
-| PUT | `/bookings/{id}/cancel` | Cancel own booking |
-
-### Admin Endpoints (JWT + ADMIN Role)
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/admin/events` | Create event |
-| PUT | `/admin/events/{id}` | Update event |
-| DELETE | `/admin/events/{id}` | Delete event |
-| PATCH | `/admin/events/{id}/seats` | Increase available seats |
-| GET | `/admin/bookings` | View all bookings |
-| GET | `/admin/events/sales` | Ticket sales & revenue per event |
-
-### Authentication
-
-Include JWT token in the Authorization header:
+Frontend runs at:
 
 ```
-Authorization: Bearer <your-jwt-token>
+http://localhost:3000
 ```
 
-### Sample Login Response
+---
+
+# 📚 REST API
+
+Base URL
+
+```
+http://localhost:8080/api
+```
+
+## Authentication
+
+| Method | Endpoint | Description |
+|----------|----------------|----------------|
+| POST | /auth/login | Login |
+| POST | /auth/logout | Logout |
+
+---
+
+## User
+
+| Method | Endpoint | Description |
+|----------|---------------------|----------------|
+| POST | /users/register | Register User |
+| GET | /users/profile | View Profile |
+
+---
+
+## Events
+
+| Method | Endpoint | Description |
+|----------|------------------|----------------|
+| GET | /events | View Events |
+| GET | /events/{id} | View Event Details |
+
+---
+
+## Bookings
+
+| Method | Endpoint | Description |
+|----------|-------------------------|----------------|
+| POST | /bookings | Book Tickets |
+| GET | /bookings/my | My Bookings |
+| PUT | /bookings/{id}/cancel | Cancel Booking |
+
+---
+
+## Admin
+
+| Method | Endpoint | Description |
+|----------|---------------------------|----------------|
+| POST | /admin/events | Create Event |
+| PUT | /admin/events/{id} | Update Event |
+| DELETE | /admin/events/{id} | Delete Event |
+| PATCH | /admin/events/{id}/seats | Increase Seats |
+| GET | /admin/bookings | View All Bookings |
+| GET | /admin/events/sales | View Ticket Sales & Estimated Revenue |
+
+---
+
+# 🔑 Authentication
+
+Pass the JWT token in the Authorization header.
+
+```
+Authorization: Bearer <JWT_TOKEN>
+```
+
+---
+
+# 📦 Sample Login Response
 
 ```json
 {
-  "token": "eyJhbGciOiJIUzI1NiJ9...",
+  "token": "<JWT_TOKEN>",
   "role": "ADMIN",
   "name": "Admin",
-  "email": "admin@eventbooking.com"
+  "email": "admin@example.com"
 }
 ```
 
-## Postman Collection
+---
 
-Import `postman/Event-Ticket-Booking.postman_collection.json` into Postman.
+# 🚪 Logout Flow
 
-1. Run **Login Admin** or **Login User** — token is auto-saved
-2. Use other requests with the saved token
+1. User clicks Logout.
+2. JWT token is sent to the backend.
+3. Token is stored in the **BlacklistedToken** table.
+4. Future requests using the same token are rejected.
+5. Frontend clears Local Storage.
+6. User is redirected to the Login/Home page.
 
-## Security
+---
 
-- BCrypt password encryption
-- Stateless JWT sessions
-- Role-based endpoint protection
-- User ID extracted from JWT (never accepted in booking requests)
-- CORS configured for frontend origin
+# 📮 Postman
 
-## License
+Import the Postman collection from:
 
-MIT
+```
+postman/Event-Ticket-Booking.postman_collection.json
+```
+
+Workflow:
+
+1. Register or Login.
+2. JWT token is returned.
+3. Use the token for secured endpoints.
+
+---
+
+# 📈 Future Enhancements
+
+- Online Payment Gateway Integration
+- Email Notifications
+- QR Code Based Tickets
+- Event Search & Filtering
+- Pagination
+- Redis Caching
+- Docker Support
+- CI/CD Pipeline
+- AWS Deployment
+- Swagger / OpenAPI Documentation
+
+---
+
+# 📸 Screenshots
+
+Add screenshots after deployment.
+
+- Home Page
+- Login Page
+- Registration Page
+- User Dashboard
+- Admin Dashboard
+- Event Management
+- Booking Page
+- My Bookings
+
+---
+
+# 📄 Environment Variables
+
+Use local configuration or environment variables.
+
+Example:
+
+```properties
+spring.datasource.username=your_username
+spring.datasource.password=your_password
+
+jwt.secret=your-secret-key
+jwt.expiration=86400000
+```
+
+Do **not** commit:
+
+- Database passwords
+- JWT secrets
+- API keys
+- `.env` files
+- Production credentials
+
+---
+
+# ⭐ Project Highlights
+
+- Full Stack Application
+- Layered Architecture
+- JWT Authentication & Authorization
+- Secure Logout with JWT Blacklisting
+- Spring Security
+- Role-Based Access Control
+- Responsive React UI
+- RESTful APIs
+- Exception Handling
+- Production-Oriented Design
+
