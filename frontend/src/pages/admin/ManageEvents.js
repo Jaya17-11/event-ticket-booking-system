@@ -61,7 +61,7 @@ const ManageEvents = () => {
               <th>Category</th>
               <th>Location</th>
               <th>Date</th>
-              <th>Seats</th>
+              <th>Seats Available</th>
               <th>Price</th>
               <th>Actions</th>
             </tr>
