@@ -137,7 +137,7 @@ Update the configuration in:
 backend/src/main/resources/application.properties
 ```
 
-Example configuration:
+Example configuration(for reference these are not real):
 
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/event_management
