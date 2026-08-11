@@ -314,20 +314,6 @@ Workflow:
 
 ---
 
-# 📸 Screenshots
-
-Add screenshots after deployment.
-
-- Home Page
-- Login Page
-- Registration Page
-- User Dashboard
-- Admin Dashboard
-- Event Management
-- Booking Page
-- My Bookings
-
----
 
 # 📄 Environment Variables
 
